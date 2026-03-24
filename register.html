@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — SecureAuth</title>
+  <meta name="description" content="Create a free SecureAuth account to get started.">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 480px;">
+
+      <!-- Brand -->
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <i class="bi bi-person-plus"></i>
+        </div>
+        <h2>Create Account</h2>
+        <p>Join SecureAuth — it's free and takes a minute</p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" novalidate>
+
+        <!-- Full Name -->
+        <div class="mb-3">
+          <label for="fullName" class="form-label">Full Name</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="fullName" placeholder="John Doe" required>
+          </div>
+          <div class="invalid-feedback">Please enter your full name.</div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="regEmail" class="form-label">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="regPassword" class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" id="regPassword" placeholder="Create a strong password" required minlength="8">
+            <span class="input-group-text" id="toggleRegPassword" title="Show/Hide Password">
+              <i class="bi bi-eye"></i>
+            </span>
+          </div>
+
+          <!-- Password Strength Meter -->
+          <div class="password-strength-container">
+            <div class="strength-bar">
+              <div class="strength-bar-fill" id="strengthBarFill"></div>
+            </div>
+            <span class="strength-text" id="strengthText"></span>
+          </div>
+
+          <!-- Password Requirements -->
+          <ul class="password-requirements" id="passwordRequirements">
+            <li id="reqLength"><i class="bi bi-circle"></i> At least 8 characters</li>
+            <li id="reqUpper"><i class="bi bi-circle"></i> One uppercase letter</li>
+            <li id="reqLower"><i class="bi bi-circle"></i> One lowercase letter</li>
+            <li id="reqNumber"><i class="bi bi-circle"></i> One number</li>
+            <li id="reqSpecial"><i class="bi bi-circle"></i> One special character (!@#$%)</li>
+          </ul>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-3">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter your password" required>
+            <span class="input-group-text" id="toggleConfirmPassword" title="Show/Hide Password">
+              <i class="bi bi-eye"></i>
+            </span>
+          </div>
+          <div class="invalid-feedback">Passwords do not match.</div>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+          <label class="form-check-label" for="agreeTerms">
+            I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a>
+          </label>
+          <div class="invalid-feedback">You must agree to the terms.</div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary-custom w-100" id="registerBtn">
+          <span class="btn-text">Create Account</span>
+          <span class="spinner-border spinner-border-sm d-none ms-2" role="status" aria-hidden="true"></span>
+        </button>
+
+      </form>
+
+      <!-- Footer -->
+      <div class="auth-footer">
+        Already have an account? <a href="index.html" class="auth-link">Sign in</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+    <i class="bi bi-moon-stars"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===== Password Visibility Toggles =====
+    function setupToggle(toggleId, inputId) {
+      const toggle = document.getElementById(toggleId);
+      const input = document.getElementById(inputId);
+      toggle.addEventListener('click', function () {
+        const type = input.type === 'password' ? 'text' : 'password';
+        input.type = type;
+        this.querySelector('i').classList.toggle('bi-eye');
+        this.querySelector('i').classList.toggle('bi-eye-slash');
+      });
+    }
+
+    setupToggle('toggleRegPassword', 'regPassword');
+    setupToggle('toggleConfirmPassword', 'confirmPassword');
+
+    // ===== Password Strength Meter =====
+    const regPassword = document.getElementById('regPassword');
+    const strengthBarFill = document.getElementById('strengthBarFill');
+    const strengthText = document.getElementById('strengthText');
+
+    const reqLength = document.getElementById('reqLength');
+    const reqUpper = document.getElementById('reqUpper');
+    const reqLower = document.getElementById('reqLower');
+    const reqNumber = document.getElementById('reqNumber');
+    const reqSpecial = document.getElementById('reqSpecial');
+
+    regPassword.addEventListener('input', function () {
+      const val = this.value;
+      let score = 0;
+
+      // Check requirements
+      const checks = [
+        { el: reqLength, test: val.length >= 8 },
+        { el: reqUpper, test: /[A-Z]/.test(val) },
+        { el: reqLower, test: /[a-z]/.test(val) },
+        { el: reqNumber, test: /[0-9]/.test(val) },
+        { el: reqSpecial, test: /[!@#$%^&*(),.?":{}|<>]/.test(val) }
+      ];
+
+      checks.forEach(c => {
+        if (c.test) {
+          score++;
+          c.el.classList.add('met');
+          c.el.querySelector('i').className = 'bi bi-check-circle-fill';
+        } else {
+          c.el.classList.remove('met');
+          c.el.querySelector('i').className = 'bi bi-circle';
+        }
+      });
+
+      // Update strength bar
+      strengthBarFill.className = 'strength-bar-fill';
+      strengthText.className = 'strength-text';
+
+      if (val.length === 0) {
+        strengthText.textContent = '';
+      } else if (score <= 1) {
+        strengthBarFill.classList.add('weak');
+        strengthText.classList.add('weak');
+        strengthText.textContent = 'Weak';
+      } else if (score <= 2) {
+        strengthBarFill.classList.add('fair');
+        strengthText.classList.add('fair');
+        strengthText.textContent = 'Fair';
+      } else if (score <= 3) {
+        strengthBarFill.classList.add('good');
+        strengthText.classList.add('good');
+        strengthText.textContent = 'Good';
+      } else {
+        strengthBarFill.classList.add('strong');
+        strengthText.classList.add('strong');
+        strengthText.textContent = 'Strong';
+      }
+    });
+
+    // ===== Form Validation =====
+    const registerForm = document.getElementById('registerForm');
+    const registerBtn = document.getElementById('registerBtn');
+
+    registerForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      this.querySelectorAll('.form-control, .form-check-input').forEach(el => {
+        el.classList.remove('is-invalid', 'is-valid');
+      });
+
+      let isValid = true;
+
+      const fullName = document.getElementById('fullName');
+      const email = document.getElementById('regEmail');
+      const password = document.getElementById('regPassword');
+      const confirm = document.getElementById('confirmPassword');
+      const terms = document.getElementById('agreeTerms');
+
+      // Validate name
+      if (fullName.value.trim().length < 2) {
+        fullName.classList.add('is-invalid');
+        isValid = false;
+      } else {
+        fullName.classList.add('is-valid');
+      }
+
+      // Validate email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        email.classList.add('is-invalid');
+        isValid = false;
+      } else {
+        email.classList.add('is-valid');
+      }
+
+      // Validate password
+      if (password.value.length < 8) {
+        password.classList.add('is-invalid');
+        isValid = false;
+      } else {
+        password.classList.add('is-valid');
+      }
+
+      // Validate confirm password
+      if (confirm.value !== password.value || confirm.value.length === 0) {
+        confirm.classList.add('is-invalid');
+        isValid = false;
+      } else {
+        confirm.classList.add('is-valid');
+      }
+
+      // Validate terms
+      if (!terms.checked) {
+        terms.classList.add('is-invalid');
+        isValid = false;
+      }
+
+      if (isValid) {
+        registerBtn.querySelector('.btn-text').textContent = 'Creating account...';
+        registerBtn.querySelector('.spinner-border').classList.remove('d-none');
+        registerBtn.disabled = true;
+
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1800);
+      }
+    });
+
+    // ===== Dark Mode Toggle =====
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const html = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+      darkModeToggle.querySelector('i').classList.replace('bi-moon-stars', 'bi-sun');
+    }
+
+    darkModeToggle.addEventListener('click', function () {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      this.querySelector('i').classList.toggle('bi-moon-stars');
+      this.querySelector('i').classList.toggle('bi-sun');
+    });
+  </script>
+
+</body>
+</html>
