@@ -1,170 +1,109 @@
-# SecureAuth — Authentication System Styled
+# SecureAuth - Authentication System
 
-A professional, responsive authentication system built with **Bootstrap 5** and **custom CSS**, featuring a warm "Emerald Breeze" design theme.
+Authentication system styled using Bootstrap 5 and custom CSS for the Fullstack Java Development course.
 
-> **Fullstack Java Development — Assignment 2**
-> Mentor: Jacob Dennis | Institution: CampusPe
-
----
-
-## 🚀 Features
-
-- ✅ **Bootstrap 5** — full CDN integration (grid, utilities, components, navbar)
-- ✅ **Bootstrap Icons** — icon set used throughout all pages
-- ✅ **Google Fonts (Inter)** — clean, modern typography
-- ✅ **Emerald Breeze Theme** — warm teal/coral palette with soft gradient backgrounds
-- ✅ **Custom CSS** — color scheme, shadows, hover effects, transitions
-- ✅ **Password Strength Meter** — real-time scoring with color feedback
-- ✅ **Password Requirements Checklist** — live checked items on Registration
-- ✅ **Show/Hide Password Toggle** — on all password fields
-- ✅ **Form Validation** — client-side with visual feedback (is-valid / is-invalid)
-- ✅ **Loading Spinner** — on all form submit buttons
-- ✅ **Dark Mode Toggle** — persistent across pages (localStorage)
-- ✅ **Smooth Animations** — slide-up card entrance, floating background shapes
-- ✅ **Fully Responsive** — desktop, laptop, tablet, and mobile
-- ✅ **Bootstrap Navbar** — with brand, navigation links, and logout
-- ✅ **Dashboard UI** — stat cards, activity feed, account info panel
+**Assignment 2** | Mentor: Jacob Dennis | CampusPe
 
 ---
 
-## 📁 Folder Structure
+## What's in here
+
+- 5 HTML pages (login, register, forgot password, reset password, dashboard)
+- Custom CSS with a teal/coral color scheme and gradient backgrounds
+- Bootstrap 5 for layout and components
+- Google Fonts (Inter)
+- Dark mode support
+- Form validation, password strength meter, show/hide toggles, loading spinners
+
+---
+
+## Files
 
 ```
-authentication-system-styled/
-├── index.html              # Login page
-├── register.html           # Registration page
-├── forgot-password.html    # Forgot password page
-├── reset-password.html     # Reset password page
-├── dashboard.html          # User dashboard
-├── styles.css              # Custom CSS (theme, animations)
-├── README.md               # Project documentation
+├── index.html              # Login
+├── register.html           # Registration
+├── forgot-password.html    # Forgot password
+├── reset-password.html     # Reset password
+├── dashboard.html          # Dashboard
+├── styles.css              # All custom styles
+├── README.md
 └── screenshots/
-    ├── login.png
-    ├── register.png
-    ├── forgot-password.png
-    ├── reset-password.png
-    └── dashboard.png
 ```
 
 ---
 
-## 🔗 Page Navigation Flow
+## How to run
 
-```
-index.html (Login)
-├── → register.html     (Create Account link)
-├── → forgot-password.html (Forgot Password link)
-└── → dashboard.html    (on successful login)
+Just open `index.html` in a browser. No build step needed.
 
-register.html
-└── → dashboard.html    (on successful registration)
-
-forgot-password.html
-└── → index.html        (auto-redirect after 3s)
-
-reset-password.html
-└── → index.html        (auto-redirect after 3s)
-
-dashboard.html
-└── → index.html        (Logout button)
-```
+Or use Live Server in VS Code — right-click `index.html` > Open with Live Server.
 
 ---
 
-## ▶️ How to Run
+## Page flow
 
-No build tools or server required — pure HTML/CSS/JS project.
-
-### Option 1: Open directly in browser
-```
-Double-click index.html → Opens in your default browser
-```
-
-### Option 2: Use VS Code Live Server
-1. Install "Live Server" extension in VS Code
-2. Right-click `index.html` → "Open with Live Server"
-
-### Option 3: Python HTTP Server
-```bash
-cd authentication-system-styled
-python -m http.server 8000
-# Visit http://localhost:8000
-```
+- Login → Dashboard (on success)
+- Login → Register (create account link)
+- Login → Forgot Password
+- Register → Dashboard
+- Forgot Password → redirects back to Login after 3s
+- Reset Password → redirects back to Login after 3s
+- Dashboard → Login (logout)
 
 ---
 
-## 🎨 Design System
+## Colors and styling
 
-| Token | Value |
-|-------|-------|
-| Primary | `#0d9488` (Teal) |
-| Accent | `#f59e0b` (Amber) |
-| Background | Gradient: peach → lavender → mint |
-| Card | White with teal left-border accent |
-| Text | `#1e293b` (dark) / `#64748b` (secondary) |
-| Font | Inter, 400–800 weight |
-| Border Radius | 16px cards / 10px inputs |
+- Primary color: `#0d9488` (teal)
+- Accent: `#f59e0b` (amber)
+- Background: gradient going from peach to lavender to mint
+- Cards have white background with a teal left border
+- Font: Inter (Google Fonts)
+- Rounded corners on cards (16px) and inputs (10px)
 
 ---
 
-## 📋 Bootstrap Components Used
+## Bootstrap stuff I used
 
-- `navbar`, `navbar-brand`, `navbar-toggler`, `collapse`
-- `card` pattern (custom `.auth-card`)
-- `form-control`, `form-label`, `form-check`, `form-check-input`
-- `input-group`, `input-group-text`
-- `invalid-feedback`, `valid-feedback`
-- `spinner-border`, `spinner-border-sm`
-- `container`, `row`, `col-*`, `g-*`
-- Utility classes: `d-flex`, `mb-3`, `mt-*`, `gap-*`, `w-100`
+Navbar, cards, form controls, input groups, validation feedback classes, spinners, grid system (`container`, `row`, `col-*`), and a bunch of utility classes like `d-flex`, `mb-3`, etc.
 
 ---
 
-## 📱 Responsive Breakpoints
-
-| Device | Width | Tested |
-|--------|-------|--------|
-| Mobile | 320px – 767px | ✅ |
-| Tablet | 768px – 1024px | ✅ |
-| Laptop | 1366px – 1920px | ✅ |
-| Desktop | 1920px+ | ✅ |
-
----
-
-## 🏆 Bonus Features Implemented
+## Bonus features
 
 | Feature | Points |
 |---------|--------|
 | Password strength indicator | +5 |
-| Show/Hide password toggle | +3 |
-| Form validation with custom error messages | +5 |
-| Loading spinner on button click | +3 |
+| Show/hide password | +3 |
+| Form validation with error messages | +5 |
+| Loading spinner on submit | +3 |
 | Dark mode toggle | +7 |
 | Animated transitions | +5 |
-| **Total Bonus** | **+28** |
+| **Total** | **+28** |
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-### Login Page
-![Login Page](screenshots/login.png)
+### Login
+![Login](screenshots/login.png)
 
-### Registration Page
-![Registration Page](screenshots/register.png)
+### Register
+![Register](screenshots/register.png)
 
-### Forgot Password Page
-![Forgot Password Page](screenshots/forgot-password.png)
+### Forgot Password
+![Forgot Password](screenshots/forgot-password.png)
 
-### Reset Password Page
-![Reset Password Page](screenshots/reset-password.png)
+### Reset Password
+![Reset Password](screenshots/reset-password.png)
 
-### Dashboard Page
-![Dashboard Page](screenshots/dashboard.png)
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
 ---
 
-## 👨‍💻 Author
+## Author
 
-Built as part of the **Authentication System Styling** assignment.
-**Stack:** HTML5 · Bootstrap 5 · Custom CSS · Vanilla JS
+**Shivakumar Tambadi** (Intern @CampusPe)
+
+HTML5 · Bootstrap 5 · CSS · JavaScript
